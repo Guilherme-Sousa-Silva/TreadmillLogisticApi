@@ -1,0 +1,6 @@
+@TreadmillLogisticApi_HostAddress = http://localhost:5286
+
+GET {{TreadmillLogisticApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
