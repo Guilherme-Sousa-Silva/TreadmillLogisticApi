@@ -1,26 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
+using TreadmillLogisticApi.EventBus;
+using TreadmillLogisticApi.Events;
 
 namespace TreadmillLogisticApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
+    public class WeatherForecastController(IEventBus _eventBus) : ControllerBase
     {
-        private static readonly string[] Summaries =
-        [
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        ];
-
-        [HttpGet(Name = "GetWeatherForecast")]
-        public IEnumerable<WeatherForecast> Get()
+        [HttpGet]
+        public async Task<IActionResult> PublishMessage()
         {
-            return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+            var collectEvent = new CollectEvent
             {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
+                CollectId = 1,
+                Name = "teste do gui"
+            };
+            await _eventBus.PublishAsync(collectEvent);
+
+            return Ok($"Mensagem enviada {collectEvent}");
         }
     }
 }
