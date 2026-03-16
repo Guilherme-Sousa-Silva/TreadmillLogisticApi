@@ -2,7 +2,7 @@
 
 namespace TreadmillLogisticApi.RabbitConnection
 {
-    public class RabbitConnection
+    public class RabbitMQConnection
     {
         public async Task<IConnection> CreateConnection()
         {

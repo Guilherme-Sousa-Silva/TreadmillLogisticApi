@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace TreadmillLogisticApi.RabbitConnection
 {
-    public class RabbitMqPublisher(RabbitConnection _rabbitConnection)
+    public class RabbitMqPublisher(RabbitMQConnection _rabbitConnection)
     {
         public async Task PublishAsync<T>(string queue, T data)
         {
