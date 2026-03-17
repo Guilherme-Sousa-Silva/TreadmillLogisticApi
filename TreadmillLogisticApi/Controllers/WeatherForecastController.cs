@@ -1,24 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using TreadmillLogisticApi.EventBus;
-using TreadmillLogisticApi.Events;
+using TreadmillLogisticApi.Interfaces;
 
 namespace TreadmillLogisticApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class WeatherForecastController(IEventBus _eventBus) : ControllerBase
+    public class WeatherForecastController(IEventService _eventService) : ControllerBase
     {
         [HttpGet]
         public async Task<IActionResult> PublishMessage()
         {
-            var collectEvent = new CollectEvent
-            {
-                CollectId = 1,
-                Name = "teste do gui"
-            };
-            await _eventBus.PublishAsync(collectEvent);
+            //var collectEvent = new CollectEvent
+            //{
+            //    CollectId = 1,
+            //    Name = "teste do gui"
+            //};
 
-            return Ok($"Mensagem enviada {collectEvent}");
+            await _eventService.SendEvent();
+
+            return Ok("Mensagem publicada na fila");
         }
     }
 }

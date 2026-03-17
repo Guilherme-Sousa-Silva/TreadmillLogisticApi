@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="TreadmillLogisticApi/TreadmillLogisticApi.csproj" />
+  <Folder Name="/Ports/">
+    <Project Path="TreadMill.CollectEventConsumer/TreadMill.CollectEventConsumer.csproj" Id="9c6403d5-582d-401c-bd30-7da2384997c9" />
+    <Project Path="TreadmillLogisticApi/TreadmillLogisticApi.csproj" />
+  </Folder>
 </Solution>
